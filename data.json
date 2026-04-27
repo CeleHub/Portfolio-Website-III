@@ -1,0 +1,42 @@
+{
+  "profile": {
+    "name": "Celestine Okonkwo",
+    "title": "Software Engineer",
+    "about": "I am a passionate software engineer focused on creating elegant and high-performance digital experiences. I specialize in building beautiful web applications.",
+    "resumeLink": "https://celestineokonkwo.vercel.app/",
+    "email": "celestine4321@gmail.com",
+    "github": "https://github.com/CeleHub",
+    "linkedin": "https://linkedin.com"
+  },
+  "skills": [
+    {
+      "id": "1",
+      "name": "JavaScript",
+      "level": "Expert"
+    },
+    {
+      "id": "2",
+      "name": "React & Next.js",
+      "level": "Advanced"
+    },
+    {
+      "id": "3",
+      "name": "CSS & UI/UX Design",
+      "level": "Advanced"
+    }
+  ],
+  "projects": [
+    {
+      "id": "1",
+      "title": "E-Commerce Platform",
+      "description": "A fully functional e-commerce platform with real-time inventory and payments.",
+      "link": "https://example.com"
+    },
+    {
+      "id": "2",
+      "title": "AI Task Manager",
+      "description": "A productivity tool that uses AI to organize your daily tasks.",
+      "link": "https://example.com"
+    }
+  ]
+}
