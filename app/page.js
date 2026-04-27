@@ -28,7 +28,6 @@ export default async function Home() {
             <a href="#about" style={{ fontWeight: 500, transition: 'color 0.3s' }}>About</a>
             <a href="#skills" style={{ fontWeight: 500, transition: 'color 0.3s' }}>Skills</a>
             <a href="#projects" style={{ fontWeight: 500, transition: 'color 0.3s' }}>Projects</a>
-            <a href="/admin" style={{ fontWeight: 500, color: 'var(--accent-cyan)' }}>Admin</a>
           </div>
         </div>
       </nav>
