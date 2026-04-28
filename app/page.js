@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import BackgroundGlow from './components/BackgroundGlow';
 
 export const dynamic = 'force-dynamic'; // Ensure we get fresh data
 
@@ -18,7 +19,7 @@ export default async function Home() {
 
   return (
     <main>
-      <div className="bg-glow"></div>
+      <BackgroundGlow />
       
       {/* Navigation */}
       <nav style={{ padding: '2rem 0', position: 'fixed', top: 0, width: '100%', zIndex: 100, background: 'rgba(5,5,5,0.8)', backdropFilter: 'blur(10px)' }}>
