@@ -28,8 +28,8 @@
   "projects": [
     {
       "id": "1",
-      "title": "E-Commerce Platform",
-      "description": "A fully functional e-commerce platform with real-time inventory and payments.",
+      "title": "MTU Guardian Connect",
+      "description": "A fully functional system that is tasked with delivering student's results to their prents via WhatsApp and Email",
       "link": "https://example.com"
     },
     {

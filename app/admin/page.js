@@ -10,9 +10,17 @@ export default function AdminDashboard() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    // Check if we can fetch data (if we are authenticated by cookie)
     fetchData();
-  }, []);
+
+    // Poll every minute to enforce the 10-minute timeout automatically
+    const interval = setInterval(() => {
+      if (isAuthenticated) {
+        fetchData();
+      }
+    }, 60000);
+
+    return () => clearInterval(interval);
+  }, [isAuthenticated]);
 
   const fetchData = async () => {
     try {
@@ -74,6 +82,15 @@ export default function AdminDashboard() {
       alert('Error saving data');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth', { method: 'DELETE' });
+      setIsAuthenticated(false);
+    } catch (e) {
+      console.error(e);
     }
   };
 
@@ -140,6 +157,7 @@ export default function AdminDashboard() {
         <div style={{ display: 'flex', gap: '1rem' }}>
           <a href="/" className="btn btn-secondary">View Site</a>
           <button onClick={handleSave} className="btn btn-primary">{saving ? 'Saving...' : 'Save All Changes'}</button>
+          <button onClick={handleLogout} className="btn btn-secondary" style={{ borderColor: 'var(--accent-magenta)', color: 'var(--accent-magenta)' }}>Logout</button>
         </div>
       </div>
 
