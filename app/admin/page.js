@@ -16,11 +16,13 @@ export default function AdminDashboard() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('/api/data');
+      const res = await fetch('/api/data', { cache: 'no-store' });
       if (res.ok) {
         const json = await res.json();
         setData(json);
         setIsAuthenticated(true);
+      } else if (res.status === 401) {
+        setIsAuthenticated(false);
       }
     } catch (e) {
       console.error(e);
@@ -61,6 +63,9 @@ export default function AdminDashboard() {
       });
       if (res.ok) {
         alert('Saved successfully!');
+      } else if (res.status === 401) {
+        setIsAuthenticated(false);
+        alert('Session expired. Please log in again.');
       } else {
         alert('Failed to save');
       }
