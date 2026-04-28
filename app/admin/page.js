@@ -284,8 +284,22 @@ export default function AdminDashboard() {
                       <div key={idx} style={{ position: 'relative', width: '80px', height: '60px' }}>
                         <img src={imgUrl} alt={`Preview ${idx}`} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--glass-border)' }} />
                         <button 
-                          onClick={(e) => {
+                          onClick={async (e) => {
                             e.preventDefault();
+                            
+                            // Check if it's a locally uploaded file and delete it from the server
+                            if (imgUrl.startsWith('/uploads/')) {
+                              try {
+                                await fetch('/api/upload', {
+                                  method: 'DELETE',
+                                  headers: { 'Content-Type': 'application/json' },
+                                  body: JSON.stringify({ url: imgUrl })
+                                });
+                              } catch (err) {
+                                console.error('Failed to delete physical file', err);
+                              }
+                            }
+
                             const urls = project.images.split(',').map(s => s.trim()).filter(Boolean);
                             urls.splice(idx, 1);
                             handleUpdateProject(project.id, 'images', urls.join(', '));
