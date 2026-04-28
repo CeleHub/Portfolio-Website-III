@@ -27,9 +27,8 @@ export default function BackgroundGlow() {
     <div 
       className="bg-glow"
       style={{
-        left: `${position.x}px`,
-        top: `${position.y}px`,
-        transform: 'translate(-50%, -50%)',
+        WebkitMaskImage: `radial-gradient(400px circle at ${position.x}px ${position.y}px, black 0%, transparent 100%)`,
+        maskImage: `radial-gradient(400px circle at ${position.x}px ${position.y}px, black 0%, transparent 100%)`,
       }}
     />
   );
