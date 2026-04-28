@@ -1,11 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500&display=swap');
 
 :root {
-  --bg-color: #050505;
+  --bg-color: #000000;
   --text-primary: #ffffff;
   --text-secondary: #a0a0a0;
-  --accent-cyan: #00f2fe;
-  --accent-magenta: #ff0844;
+  --accent-cyan: #ffffff;
+  --accent-magenta: #888888;
   --glass-bg: rgba(255, 255, 255, 0.03);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
@@ -41,7 +41,7 @@ a {
   left: 50%;
   width: 60vw;
   height: 60vw;
-  background: radial-gradient(circle, rgba(0,242,254,0.15) 0%, rgba(255,8,68,0.1) 40%, rgba(0,0,0,0) 70%);
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 40%, rgba(0,0,0,0) 70%);
   transform: translate(-50%, -50%);
   z-index: -1;
   pointer-events: none;
@@ -67,8 +67,8 @@ a {
 
 .glass-panel:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 40px rgba(0, 242, 254, 0.15);
-  border-color: rgba(0, 242, 254, 0.3);
+  box-shadow: 0 15px 40px rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 /* Typography Utilities */
@@ -95,13 +95,13 @@ a {
 }
 
 .btn-primary {
-  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
-  color: white;
-  box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 8px 25px rgba(255, 8, 68, 0.5);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
   transform: translateY(-2px) scale(1.02);
 }
 
@@ -139,7 +139,7 @@ a {
 .input-field:focus {
   outline: none;
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
 }
 
 textarea.input-field {
