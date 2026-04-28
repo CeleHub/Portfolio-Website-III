@@ -114,7 +114,7 @@ export default function AdminDashboard() {
   };
 
   const handleAddProject = () => {
-    const newProject = { id: Date.now().toString(), title: 'New Project', description: '', link: '#' };
+    const newProject = { id: Date.now().toString(), title: 'New Project', description: '', link: '#', images: '' };
     setData({ ...data, projects: [...data.projects, newProject] });
   };
 
@@ -227,6 +227,10 @@ export default function AdminDashboard() {
               <div>
                 <label>Project Link</label>
                 <input className="input-field" style={{ margin: 0 }} value={project.link} onChange={(e) => handleUpdateProject(project.id, 'link', e.target.value)} />
+              </div>
+              <div style={{ gridColumn: 'span 2' }}>
+                <label>Images (Comma-separated URLs, first is main)</label>
+                <input className="input-field" style={{ margin: 0 }} value={project.images || ''} onChange={(e) => handleUpdateProject(project.id, 'images', e.target.value)} placeholder="https://example.com/img1.png, https://example.com/img2.png" />
               </div>
             </div>
             <label>Description</label>

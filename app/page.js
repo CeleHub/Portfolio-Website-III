@@ -87,13 +87,31 @@ export default async function Home() {
         <div className="container">
           <h2 style={{ fontSize: '3rem', marginBottom: '3rem', textAlign: 'center' }}>Featured <span className="text-gradient">Projects</span></h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', gap: '2rem' }}>
-            {projects.map((project) => (
-              <div key={project.id} className="glass-panel" style={{ display: 'flex', flexDirection: 'column' }}>
-                <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>{project.title}</h3>
-                <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', flexGrow: 1 }}>{project.description}</p>
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ textAlign: 'center' }}>View Project</a>
-              </div>
-            ))}
+            {projects.map((project) => {
+              const imageList = project.images ? project.images.split(',').map(s => s.trim()).filter(Boolean) : [];
+              const mainImage = imageList.length > 0 ? imageList[0] : null;
+              const otherImages = imageList.slice(1);
+              
+              return (
+                <div key={project.id} className="glass-panel" style={{ display: 'flex', flexDirection: 'column' }}>
+                  {mainImage && (
+                    <div style={{ marginBottom: '1.5rem', borderRadius: '12px', overflow: 'hidden' }}>
+                      <img src={mainImage} alt={project.title} style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
+                      {otherImages.length > 0 && (
+                        <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem', overflowX: 'auto' }}>
+                          {otherImages.map((img, idx) => (
+                            <img key={idx} src={img} alt={`${project.title} thumbnail`} style={{ width: '60px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  <h3 style={{ fontSize: '1.8rem', marginBottom: '1rem' }}>{project.title}</h3>
+                  <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', flexGrow: 1 }}>{project.description}</p>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ textAlign: 'center' }}>View Project</a>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
