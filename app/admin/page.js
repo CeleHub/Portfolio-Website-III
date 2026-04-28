@@ -8,6 +8,7 @@ export default function AdminDashboard() {
   const [data, setData] = useState({ profile: {}, skills: [], projects: [] });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     fetchData();
@@ -91,6 +92,44 @@ export default function AdminDashboard() {
       setIsAuthenticated(false);
     } catch (e) {
       console.error(e);
+    }
+  };
+
+  const handleUpload = async (e, projectId) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setUploading(true);
+    const formData = new FormData();
+    for (let i = 0; i < files.length; i++) {
+      formData.append('files', files[i]);
+    }
+
+    try {
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (res.ok) {
+        const json = await res.json();
+        const project = data.projects.find(p => p.id === projectId);
+        const currentImages = project.images ? project.images.split(',').map(s => s.trim()).filter(Boolean) : [];
+        const newImagesString = [...currentImages, ...json.urls].join(', ');
+        handleUpdateProject(projectId, 'images', newImagesString);
+        alert('Images uploaded successfully!');
+      } else if (res.status === 401) {
+        setIsAuthenticated(false);
+        alert('Session expired. Please log in again.');
+      } else {
+        alert('Upload failed.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error uploading images');
+    } finally {
+      setUploading(false);
+      e.target.value = '';
     }
   };
 
@@ -229,8 +268,40 @@ export default function AdminDashboard() {
                 <input className="input-field" style={{ margin: 0 }} value={project.link} onChange={(e) => handleUpdateProject(project.id, 'link', e.target.value)} />
               </div>
               <div style={{ gridColumn: 'span 2' }}>
-                <label>Images (Comma-separated URLs, first is main)</label>
-                <input className="input-field" style={{ margin: 0 }} value={project.images || ''} onChange={(e) => handleUpdateProject(project.id, 'images', e.target.value)} placeholder="https://example.com/img1.png, https://example.com/img2.png" />
+                <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '0.5rem' }}>
+                  <span>Images (Comma-separated URLs)</span>
+                  <label className="btn btn-secondary" style={{ padding: '0.3rem 0.8rem', fontSize: '0.8rem', cursor: 'pointer', margin: 0 }}>
+                    {uploading ? 'Uploading...' : 'Upload Image(s)'}
+                    <input type="file" multiple accept="image/*" style={{ display: 'none' }} onChange={(e) => handleUpload(e, project.id)} />
+                  </label>
+                </label>
+                <input className="input-field" style={{ margin: 0 }} value={project.images || ''} onChange={(e) => handleUpdateProject(project.id, 'images', e.target.value)} placeholder="https://example.com/img1.png, /uploads/my-image.png" />
+                
+                {/* Images Preview & Remove */}
+                {project.images && (
+                  <div style={{ display: 'flex', gap: '0.8rem', marginTop: '1rem', flexWrap: 'wrap' }}>
+                    {project.images.split(',').map(s => s.trim()).filter(Boolean).map((imgUrl, idx) => (
+                      <div key={idx} style={{ position: 'relative', width: '80px', height: '60px' }}>
+                        <img src={imgUrl} alt={`Preview ${idx}`} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--glass-border)' }} />
+                        <button 
+                          onClick={(e) => {
+                            e.preventDefault();
+                            const urls = project.images.split(',').map(s => s.trim()).filter(Boolean);
+                            urls.splice(idx, 1);
+                            handleUpdateProject(project.id, 'images', urls.join(', '));
+                          }}
+                          style={{
+                            position: 'absolute', top: '-8px', right: '-8px', background: 'var(--accent-magenta)', color: 'white', 
+                            border: 'none', borderRadius: '50%', width: '22px', height: '22px', cursor: 'pointer', fontSize: '12px',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 5px rgba(0,0,0,0.5)'
+                          }}
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
             <label>Description</label>
